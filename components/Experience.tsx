@@ -14,8 +14,6 @@ import VideoLayer from "@/components/overlays/VideoLayer";
 import FlashOverlay from "@/components/overlays/FlashOverlay";
 import CinematicText from "@/components/overlays/CinematicText";
 import ScrollCue from "@/components/ui/ScrollCue";
-import SiteHeader from "@/components/ui/SiteHeader";
-import HeroOverlay from "@/components/ui/HeroOverlay";
 
 const T = {
   introEnd: 1.15,
@@ -206,8 +204,6 @@ export default function Experience() {
         <div className="cinema-matte-bottom" aria-hidden />
       </div>
 
-      <SiteHeader />
-      <HeroOverlay />
       <ScrollCue />
 
       <div className="scroll-track" ref={trackRef} aria-hidden>

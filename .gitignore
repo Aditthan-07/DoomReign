@@ -18,3 +18,4 @@ npm-debug.log*
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+/DoomReign-4K-LinkedIn.mp4
