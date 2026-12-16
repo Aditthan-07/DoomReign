@@ -17,6 +17,7 @@ const chakra = Chakra_Petch({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "DOOMREIGN — Interactive 3D Scroll Experience",
   description:
     "Scroll-driven 3D WebGL cinematic experience built with Next.js, Three.js custom GLSL shaders, GSAP ScrollTrigger, and Lenis.",
