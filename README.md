@@ -22,10 +22,6 @@ npm test
 npm run build
 ```
 
-## Acknowledgments
-
-- Visual and architectural inspiration from [`gireeshkumarreddy/AVENGERS-DOOMSDAY-`](https://github.com/gireeshkumarreddy/AVENGERS-DOOMSDAY-), reimagined with an Emerald-to-Void gravitational shader aesthetic and trimmed opening sequence.
-
 ## License
 
 MIT — © 2026 Aditthan J K
