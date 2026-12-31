@@ -13,6 +13,7 @@ class DoomAudioEngine {
   private bgAudio: HTMLAudioElement | null = null;
   private fallbackBuffer: AudioBuffer | null = null;
   private fallbackSource: AudioBufferSourceNode | null = null;
+  private fallbackGain: GainNode | null = null;
   private fallbackPlaying = false;
   private playing = false;
   private muted = false;
@@ -74,6 +75,7 @@ class DoomAudioEngine {
       gain.connect(this.ctx.destination);
       src.start(0);
       this.fallbackSource = src;
+      this.fallbackGain = gain;
       this.fallbackPlaying = true;
       this.notify(true);
     } catch {
@@ -155,7 +157,10 @@ class DoomAudioEngine {
     if (this.ctx && this.masterGain) {
       this.masterGain.gain.setTargetAtTime(mute ? 0 : 0.14, this.ctx.currentTime, 0.12);
     }
-    if (mute) this.onStatusChange?.(false);
+    if (this.ctx && this.fallbackGain) {
+      this.fallbackGain.gain.setTargetAtTime(mute ? 0 : 0.85, this.ctx.currentTime, 0.12);
+    }
+    if (mute) this.notify(false);
   }
 
   playStrikeCrack(power = 0.7, mega = false): void {
@@ -185,6 +190,7 @@ class DoomAudioEngine {
       // ignore
     }
     this.fallbackSource = null;
+    this.fallbackGain = null;
     this.fallbackPlaying = false;
     if (this.bgAudio) {
       this.bgAudio.pause();

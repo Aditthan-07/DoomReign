@@ -60,11 +60,18 @@ export const bus =
   typeof EventTarget !== "undefined" ? new EventTarget() : null;
 
 export function emitStrike(detail: StrikeDetail): void {
+  const safePower = Number.isFinite(detail.power)
+    ? Math.max(0, Math.min(2, detail.power))
+    : 0;
   signals.strikeSeq += 1;
   signals.lastStrike = signals.time;
-  signals.shake = Math.min(1.4, signals.shake + detail.power * (detail.mega ? 1.4 : 0.7));
-  signals.flash = Math.min(0.95, signals.flash + detail.power * (detail.mega ? 0.9 : 0.32));
-  bus?.dispatchEvent(new CustomEvent<StrikeDetail>("strike", { detail }));
+  signals.shake = Math.min(1.4, Math.max(0, signals.shake + safePower * (detail.mega ? 1.4 : 0.7)));
+  signals.flash = Math.min(0.95, Math.max(0, signals.flash + safePower * (detail.mega ? 0.9 : 0.32)));
+  bus?.dispatchEvent(
+    new CustomEvent<StrikeDetail>("strike", {
+      detail: { ...detail, power: safePower },
+    }),
+  );
 }
 
 export function onStrike(fn: (d: StrikeDetail) => void): () => void {
